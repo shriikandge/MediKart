@@ -1,0 +1,23 @@
+package com.cdac.Service;
+
+import com.cdac.Entity.Order;
+import com.cdac.Entity.OrderStatusHistory;
+import com.cdac.Entity.Status;
+import com.cdac.dto.OrderDTO;
+
+import java.util.List;
+
+public interface OrderService {
+  
+    Order placeOrder(Order order);
+    Order updateOrder(Long id, Order order);
+    Order getOrderById(Long id);
+    List<Order> getOrdersByUserId(Long userId);
+    
+    //correct
+    List<OrderDTO> getAllOrders();
+    void updateOrderStatus(Long orderId, Status status);
+    List<OrderStatusHistory> getOrderStatusHistory(Long orderId);
+	void cancelOrder(Long orderId);
+
+}
